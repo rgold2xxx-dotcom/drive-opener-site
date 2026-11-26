@@ -1,0 +1,308 @@
+---
+import { content, LINKS, type Lang } from '../content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = site + t.path;
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Drive Opener',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11',
+  description: t.description,
+  url: canonical,
+  downloadUrl: LINKS.store,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'ja' ? 'JPY' : 'USD' },
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{t.title}</title>
+  <meta name="description" content={t.description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ja" href={site + '/'} />
+  <link rel="alternate" hreflang="en" href={site + '/en/'} />
+  <link rel="alternate" hreflang="x-default" href={site + '/en/'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={t.title} />
+  <meta property="og:description" content={t.description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={site + '/og.png'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(appLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href={t.path}>
+      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h5l2 2h10A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z" /></svg>
+      Drive Opener
+    </a>
+    <a class="lang" href={t.altPath} hreflang={t.lang === 'ja' ? 'en' : 'ja'}>{t.altLabel}</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>{t.heroTitle.map((x) => <span class="nb">{x}</span>)}</h1>
+        <p class="lead">{t.heroLead}</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href={LINKS.store}>{t.ctaStore}</a>
+          <a class="btn btn-secondary" href={LINKS.exe}>{t.ctaHost}</a>
+        </div>
+        <p class="cta-note">{t.ctaNote}</p>
+      </div>
+
+      <div class="demo" aria-hidden="true">
+        <div class="win win-browser">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span>{t.demo.browser}<span class="ext-btn">
+            <svg viewBox="0 0 24 24"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h5l2 2h10A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z" /></svg>
+          </span></div>
+          <div class="crumbs">
+            {t.demo.crumbs.map((c, i) => (
+              <>{i > 0 && <span class="sep">›</span>}<span class:list={['crumb', { last: i === t.demo.crumbs.length - 1 }]}>{c}</span></>
+            ))}
+          </div>
+          <div class="rows"><span></span><span></span><span></span></div>
+        </div>
+        <div class="win win-explorer">
+          <div class="win-bar">{t.demo.explorer}</div>
+          <div class="address"><span class="path">{t.demo.path}</span></div>
+          <ul class="files">
+            {t.demo.files.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap two">
+        <h2>{t.problemTitle}</h2>
+        <ul class="problems">
+          {t.problems.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <h2>{t.featuresTitle}</h2>
+      <dl class="features">
+        {t.features.map(([h, d]) => (
+          <div><dt>{h}</dt><dd>{d}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="wrap block">
+      <h2>{t.placesTitle}</h2>
+      <ul class="places">
+        {t.places.map((p) => <li>{p}</li>)}
+      </ul>
+    </section>
+
+    <section class="band" id="setup">
+      <div class="wrap block">
+        <h2>{t.stepsTitle}</h2>
+        <ol class="steps">
+          {t.steps.map(([h, d]) => (
+            <li><h3>{h}</h3><p>{d}</p></li>
+          ))}
+        </ol>
+        <div class="ctas">
+          <a class="btn btn-primary" href={LINKS.store}>{t.ctaStore}</a>
+          <a class="btn btn-secondary" href={LINKS.exe}>{t.ctaHost}</a>
+        </div>
+        <aside class="warn">
+          <h3>{t.warnTitle}</h3>
+          <p>{t.warnBody} <a href={t.readme}>{t.warnLink}</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap block two">
+      <h2>{t.privacyTitle}</h2>
+      <div>
+        <ul class="plain">
+          {t.privacy.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="links"><a href={t.privacyUrl}>{t.privacyLink}</a><a href={LINKS.repo}>{t.sourceLink}</a></p>
+      </div>
+    </section>
+
+    <section class="wrap block two">
+      <h2>{t.reqTitle}</h2>
+      <ul class="plain">
+        {t.reqs.map((r) => <li>{r}</li>)}
+      </ul>
+    </section>
+
+    <section class="wrap block">
+      <h2>{t.faqTitle}</h2>
+      <div class="faq">
+        {t.faq.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>{t.madeBy}・<a href={LINKS.note}>{t.noteLink}</a>・<a href={LINKS.repo}>GitHub</a></p>
+    <p class="small">{t.footerNote}</p>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f3f5f8;
+    --white: #ffffff;
+    --ink: #18212c;
+    --muted: #566273;
+    --line: #d5dbe3;
+    --folder: #e8b23a;
+    --folder-deep: #b98512;
+    --blue: #1d5ccc;
+    --font: 'BIZ UDPGothic', 'Yu Gothic UI', 'Segoe UI', sans-serif;
+    --mono: 'BIZ UDGothic', 'Consolas', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  a { color: var(--blue); text-underline-offset: 0.2em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.125rem; }
+  .brand-icon { width: 1.5rem; height: 1.5rem; fill: var(--folder); }
+  .lang { font-size: 0.9375rem; }
+
+  h1, h2, h3 { line-height: 1.35; margin: 0; }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) .lead { word-break: auto-phrase; }
+  :lang(ja) .nb { display: inline-block; }
+  h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem); font-weight: 700; letter-spacing: -0.01em; max-width: 14em; }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 700; }
+  h3 { font-size: 1.125rem; }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; padding-block: 3rem 5rem; }
+  .lead { color: var(--muted); max-width: 34em; margin: 1.25rem 0 2rem; font-size: 1.125rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn { display: inline-block; padding: 0.85rem 1.4rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 1rem; line-height: 1.4; }
+  .btn-primary { background: var(--ink); color: var(--white); }
+  .btn-primary:hover { background: #2b3746; }
+  .btn-secondary { background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-secondary:hover { background: #e9edf2; }
+  .cta-note { color: var(--muted); font-size: 0.9375rem; margin-top: 0.9rem; }
+
+  /* hero demo: browser → explorer */
+  .demo { position: relative; min-height: 360px; }
+  .win { background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 18px 40px -24px rgba(24, 33, 44, 0.45); overflow: hidden; }
+  .win-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.8rem; font-size: 0.8125rem; color: var(--muted); border-bottom: 1px solid var(--line); background: #f8f9fb; }
+  .dots { display: inline-flex; gap: 5px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .ext-btn { margin-left: auto; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; background: #fff5dc; box-shadow: 0 0 0 2px var(--folder); animation: press 3.2s ease 0.6s both; }
+  .ext-btn svg { width: 17px; height: 17px; fill: var(--folder-deep); }
+  .win-browser { width: 88%; }
+  .crumbs { padding: 1rem 1rem 0.5rem; font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .crumb { color: var(--muted); }
+  .crumb.last { color: var(--ink); font-weight: 700; }
+  .sep { color: var(--line); }
+  .rows { padding: 0.5rem 1rem 1.25rem; display: grid; gap: 0.6rem; }
+  .rows span { height: 10px; border-radius: 5px; background: #e9edf2; }
+  .rows span:nth-child(2) { width: 80%; }
+  .rows span:nth-child(3) { width: 60%; }
+  .win-explorer { position: absolute; right: 0; bottom: 0; width: 82%; animation: appear 0.5s cubic-bezier(.2, .8, .2, 1) 1.5s both; }
+  .address { margin: 0.75rem; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfd; overflow: hidden; }
+  .path { font-family: var(--mono); font-size: 0.875rem; white-space: nowrap; }
+  .files { list-style: none; margin: 0; padding: 0 0.75rem 1rem; font-size: 0.875rem; }
+  .files li { display: flex; align-items: center; gap: 0.55rem; padding: 0.3rem 0.25rem; border-radius: 4px; }
+  .files li::before { content: ''; width: 14px; height: 17px; border-radius: 2px; background: #dfe5ec; flex: none; }
+  .files li:first-child { background: #e6efff; }
+
+  @keyframes appear { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes press { 0%, 30% { transform: none; } 36% { transform: scale(0.86); } 44%, 100% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .win-explorer, .ext-btn { animation: none; } }
+
+  .band { background: var(--white); border-block: 1px solid var(--line); }
+  .block { padding-block: 4.5rem; }
+  .band > .wrap.two { padding-block: 4.5rem; }
+  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: start; }
+
+  .problems { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .problems li { padding-left: 1.4rem; position: relative; font-size: 1.125rem; }
+  .problems li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 0.6rem; height: 2px; background: var(--folder); }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.25rem 3rem; margin: 2.25rem 0 0; }
+  .features dt { font-weight: 700; font-size: 1.125rem; padding-top: 0.9rem; border-top: 3px solid var(--folder); }
+  .features dd { margin: 0.4rem 0 0; color: var(--muted); max-width: 30em; }
+
+  .places { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .places li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem 0.45rem 0.7rem; background: var(--white); border: 1px solid var(--line); border-radius: 6px; font-size: 0.9375rem; }
+  .places li::before { content: ''; width: 16px; height: 12px; background: var(--folder); border-radius: 2px 2px 2px 2px; clip-path: polygon(0 0, 40% 0, 50% 18%, 100% 18%, 100% 100%, 0 100%); flex: none; }
+
+  .steps { list-style: none; counter-reset: s; margin: 2.25rem 0 2.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: var(--white); font-weight: 700; margin-bottom: 0.9rem; }
+  .steps p { color: var(--muted); margin: 0.4rem 0 0; }
+
+  .warn { margin-top: 2.5rem; padding: 1.1rem 1.3rem; border-left: 4px solid var(--folder); background: #fff8e6; border-radius: 0 6px 6px 0; max-width: 46em; }
+  .warn p { margin: 0.3rem 0 0; font-size: 0.9375rem; }
+
+  .plain { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.25rem; font-size: 0.9375rem; }
+
+  .faq { margin-top: 1.75rem; border-top: 1px solid var(--line); max-width: 52em; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 1rem 2rem 1rem 0; font-weight: 700; list-style: none; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.9rem; font-size: 1.3rem; color: var(--muted); }
+  .faq details[open] summary::after { content: '−'; }
+  .faq p { margin: 0 0 1.2rem; color: var(--muted); }
+
+  .foot { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+  .foot p { margin: 0.25rem 0; }
+  .small { font-size: 0.8125rem; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 1.5rem 3.5rem; }
+    .demo { min-height: 0; display: grid; }
+    .win-browser { width: 92%; }
+    .win-explorer { position: relative; width: 92%; margin: -1.5rem 0 0 auto; }
+    .two { grid-template-columns: 1fr; gap: 1.5rem; }
+    .features { grid-template-columns: 1fr; gap: 1.75rem; }
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .block, .band > .wrap.two { padding-block: 3.25rem; }
+  }
+  @media (max-width: 420px) {
+    .path { font-size: 0.75rem; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>

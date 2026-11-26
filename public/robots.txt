@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drive-opener.pages.dev/sitemap.xml
