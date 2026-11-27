@@ -100,7 +100,7 @@ const appLd = {
       <h2>{t.videoTitle}</h2>
       <div class="video">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${LINKS.videoId}?rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${t.videoId}?rel=0`}
           title="Drive Opener"
           loading="lazy"
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -108,7 +108,7 @@ const appLd = {
           allowfullscreen
         ></iframe>
       </div>
-      <p class="video-note">{t.videoNote && <>{t.videoNote}{' '}</>}<a href={`https://youtu.be/${LINKS.videoId}`}>{t.videoLink}</a></p>
+      <p class="video-note"><a href={`https://youtu.be/${t.videoId}`}>{t.videoLink}</a></p>
     </section>
 
     <section class="band">

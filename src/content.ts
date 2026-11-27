@@ -8,7 +8,6 @@ export const LINKS = {
   privacyEn: 'https://github.com/rgold2xxx-dotcom/drive-opener/blob/main/PRIVACY.en.md',
   repo: 'https://github.com/rgold2xxx-dotcom/drive-opener',
   note: 'https://note.com/r_gold/n/n6f3c2fe71cf3',
-  videoId: 'jwFLNW_ex_I',
 };
 
 export type Lang = 'ja' | 'en';
@@ -37,7 +36,7 @@ export const content = {
       files: ['見積書_A社.xlsx', '見積書_B社.xlsx', '条件メモ.docx'],
     },
     videoTitle: '動画で見る',
-    videoNote: '',
+    videoId: 'jwFLNW_ex_I',
     videoLink: 'YouTubeで見る',
     problemTitle: 'こんなとき、ありませんか',
     problems: [
@@ -132,7 +131,7 @@ export const content = {
       files: ['Quote_Acme.xlsx', 'Quote_Globex.xlsx', 'Terms.docx'],
     },
     videoTitle: 'See it in action',
-    videoNote: 'The video is in Japanese.',
+    videoId: 'EWLLgy5eld0',
     videoLink: 'Watch on YouTube',
     problemTitle: 'Sound familiar?',
     problems: [
