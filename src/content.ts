@@ -1,6 +1,7 @@
 // ページの文章はすべてここにまとめています（日本語 ja / 英語 en）
 export const LINKS = {
-  store: 'https://chromewebstore.google.com/detail/drive-opener/jfenpmokalgefflebomdkoohmhfilpic',
+  storeJa: 'https://chromewebstore.google.com/detail/drive-opener/jfenpmokalgefflebomdkoohmhfilpic?hl=ja',
+  storeEn: 'https://chromewebstore.google.com/detail/drive-opener/jfenpmokalgefflebomdkoohmhfilpic?hl=en',
   exe: 'https://github.com/rgold2xxx-dotcom/drive-opener/releases/latest/download/DriveOpenerSetup.exe',
   readmeJa: 'https://github.com/rgold2xxx-dotcom/drive-opener#readme',
   readmeEn: 'https://github.com/rgold2xxx-dotcom/drive-opener/blob/main/README.en.md',

@@ -4,6 +4,7 @@ import { content, LINKS, type Lang } from '../content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = content[lang];
+const storeUrl = lang === 'ja' ? LINKS.storeJa : LINKS.storeEn;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = site + t.path;
 
@@ -24,7 +25,7 @@ const appLd = {
   operatingSystem: 'Windows 10, Windows 11',
   description: t.description,
   url: canonical,
-  downloadUrl: LINKS.store,
+  downloadUrl: storeUrl,
   offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'ja' ? 'JPY' : 'USD' },
 };
 ---
@@ -68,7 +69,7 @@ const appLd = {
         <h1>{t.heroTitle.map((x) => <span class="nb">{x}</span>)}</h1>
         <p class="lead">{t.heroLead}</p>
         <div class="ctas">
-          <a class="btn btn-primary" href={LINKS.store}>{t.ctaStore}</a>
+          <a class="btn btn-primary" href={storeUrl}>{t.ctaStore}</a>
           <a class="btn btn-secondary" href={LINKS.exe}>{t.ctaHost}</a>
         </div>
         <p class="cta-note">{t.ctaNote}</p>
@@ -145,7 +146,7 @@ const appLd = {
           ))}
         </ol>
         <div class="ctas">
-          <a class="btn btn-primary" href={LINKS.store}>{t.ctaStore}</a>
+          <a class="btn btn-primary" href={storeUrl}>{t.ctaStore}</a>
           <a class="btn btn-secondary" href={LINKS.exe}>{t.ctaHost}</a>
         </div>
         <aside class="warn">
